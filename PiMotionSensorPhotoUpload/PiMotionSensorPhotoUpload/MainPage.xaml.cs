@@ -23,16 +23,18 @@ namespace PiMotionSensorPhotoUpload
     {
         //Azure Account Values
         //TODO:  - substitute your 3 actual values below (!)
-        private readonly string Azure_StorageAccountName = "<YOUR Azure_StorageAccountName>";
-        private readonly string Azure_ContainerName = "<YOUR Azure_ContainerName>";
-        private readonly string Azure_AccessKey = "<YOUR Azure_ContainerName>";
+        private readonly string Azure_StorageAccountName = "iitsstorage";
+        private readonly string Azure_ContainerName = "pimotionpics";
+        private readonly string Azure_AccessKey = "mFESKwBfwUhy8RZtH9w0nkpd02l3XZ2A9EC86QZZMTu6D2UqDmVuLDHz1kg/3TpugfXk2L0os8EK894qBIL8tg==";
 
         //Status LED variables
         private const int LED_PIN = 5;
         private GpioPin PinLED;
 
         //PIR Motion Detector variables
-        private const int PIR_PIN = 16;
+        // TODO: OM changed code to use a  rapberry pi, will use same pin number as the securinty system app!
+        //private const int PIR_PIN = 16; This is the orignal code
+        private const int PIR_PIN = 4;
         private GpioPin PinPIR;
 
         //Webcam variables
@@ -130,10 +132,17 @@ namespace PiMotionSensorPhotoUpload
                 async () =>
                 {
                     PIRStatus.Text = "New PIR pin value: " + args.Edge.ToString();
-                    StorageFile picture = await TakePicture();
 
-                    if (picture != null)
-                        await UploadPictureToAzure(picture);
+                    // TODO: OM- Trying to mod the code so as to only take a picure either on the rising edge or the falling edge but not both!
+
+                    if (args.Edge == GpioPinEdge.RisingEdge)
+                    {
+                        StorageFile picture = await TakePicture();
+
+                        if (picture != null)
+                            await UploadPictureToAzure(picture);
+                    }
+
                 });
             }
             catch (Exception ex)
