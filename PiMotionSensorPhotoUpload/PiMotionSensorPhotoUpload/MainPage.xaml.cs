@@ -22,18 +22,18 @@ namespace PiMotionSensorPhotoUpload
     public sealed partial class MainPage : Page
     {
         //Azure Account Values
-        //TODO:  - substitute your 3 actual values below (!)
-        private readonly string Azure_StorageAccountName = "iitsstorage";
+        //TODO:  - substitute your 3 actual values below (!) - Make sure to set correect values for 
+        // production!!!
+        private readonly string Azure_StorageAccountName = "iitsstorage2";
         private readonly string Azure_ContainerName = "pimotionpics";
-        private readonly string Azure_AccessKey = "mFESKwBfwUhy8RZtH9w0nkpd02l3XZ2A9EC86QZZMTu6D2UqDmVuLDHz1kg/3TpugfXk2L0os8EK894qBIL8tg==";
-
+        private readonly string Azure_AccessKey = "6vh19uDYU117B7DNaYJMVxlcrMnNWEhpfgf6x5t4wcnlzURxzdZanO8i4jwd0gsLFvQJkvT5bpQEcTiPzYLglA==";
         //Status LED variables
         private const int LED_PIN = 5;
         private GpioPin PinLED;
 
         //PIR Motion Detector variables
         // TODO: OM changed code to use a  rapberry pi, will use same pin number as the securinty system app!
-        //private const int PIR_PIN = 16; This is the orignal code
+        // private const int PIR_PIN = 16; This is the orignal code
         private const int PIR_PIN = 4;
         private GpioPin PinPIR;
 
@@ -64,7 +64,7 @@ namespace PiMotionSensorPhotoUpload
         /// <summary>
         /// Initialize the GPIO ports on the Raspberry Pi
         /// 
-        /// GPIO PIN 16 = PIR Signal
+        /// OM_MOD: On the Raspberry Pi 2B the pin # is 4. GPIO PIN 16 = PIR Signal 
         /// GPIO PIN  5 = LED Status
         /// </summary>
         private void InitializeGPIO()
@@ -111,7 +111,7 @@ namespace PiMotionSensorPhotoUpload
         }
 
         /// <summary>
-        /// Event called when GPIO PIN 16 changes (PIR signal)
+        /// Event called when PinPIR (GPIO PIN 4) changes (PIR signal)
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="args"></param>
@@ -198,8 +198,9 @@ namespace PiMotionSensorPhotoUpload
             {
                 //initialize the WebCam via MediaCapture object
                 MediaCap = new MediaCapture();
-                await MediaCap.InitializeAsync();
 
+                await MediaCap.InitializeAsync();
+                
                 // Set callbacks for any possible failure in TakePicture() logic
                 MediaCap.Failed += new MediaCaptureFailedEventHandler(MediaCapture_Failed);
 

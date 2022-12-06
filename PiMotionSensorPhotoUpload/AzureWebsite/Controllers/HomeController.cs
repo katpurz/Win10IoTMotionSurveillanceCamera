@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Microsoft.WindowsAzure.Storage;
 using Microsoft.WindowsAzure.Storage.Blob;
 using System.Web.Configuration;
+using System.Globalization;
 
 namespace AzureWebsite.Controllers
 {
@@ -26,6 +27,7 @@ namespace AzureWebsite.Controllers
             //we'll use this to find the latest 6 pictures
             List<blobProperties> listBlobProperties = new List<blobProperties>();
 
+            DateTimeOffset localTime;
             // Loop over container's items
             foreach (IListBlobItem item in container.ListBlobs(null, false))
             {
@@ -38,13 +40,18 @@ namespace AzureWebsite.Controllers
 
             var last6 = (from x in listBlobProperties
                          orderby x.dateModified descending
-                         select x).Take(6);
+                         select x).Take(12);
 
             //build the HTML to show the pictures
             ViewBag.PicArea += "<table><tr>";
             foreach (blobProperties blob in last6)
             {
-                ViewBag.PicArea += "<td><img src=\"" + blob.Uri + "\" alt=\"" + blob.Uri + "\" style=\"width:304px;height:228px;\" />"+ blob.dateModified.ToString()+"</td>";
+                // to change the UTC time to my local time EST!
+                DateTimeOffset lastModUtcTime = (DateTimeOffset)blob.dateModified;
+                localTime = lastModUtcTime.ToLocalTime();
+                //ViewBag.PicArea += "<td><img src=\"" + blob.Uri + "\" alt=\"" + blob.Uri + "\" style=\"width:304px;height:228px;\" />"+ blob.dateModified.ToString()+"</td>";
+                //ViewBag.PicArea += "<td><img src=\"" + blob.Uri + "\" alt=\"" + blob.Uri + "\" style=\"width:304px;height:228px;\" />" + localTime.ToString() + "</td>";
+                ViewBag.PicArea += "<td><img src=\"" + blob.Uri + "\" alt=\"" + blob.Uri + "\" style=\"width:152px;height:114px;\" />" + localTime.ToString() + "</td>";
             }
             ViewBag.PicArea += "</tr></table>";
 
@@ -114,14 +121,14 @@ namespace AzureWebsite.Controllers
 
         public ActionResult About()
         {
-            ViewBag.Message = "Your application description page.";
+            ViewBag.Message = "Client app to display piMotCam photos.";
 
             return View();
         }
 
         public ActionResult Contact()
         {
-            ViewBag.Message = "Your contact page.";
+            ViewBag.Message = "piMotCam v1.0";
 
             return View();
         }
