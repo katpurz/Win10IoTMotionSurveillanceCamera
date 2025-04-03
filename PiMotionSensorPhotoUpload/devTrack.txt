@@ -1,0 +1,16 @@
+On April 2, 2025 - Start tracking this project
+
+HW Configuration: host system: Raspi 2B (Raspberry Pi 2 Model B), mod 2014 - OS: Windows 10 IoT Core, version 10.0.17763.107, 32-bit, ARM - Visual Studio 2019 Community, version 16.11.0? 
+
+SW: Host name Luna: IP 192.168.200.195. 
+
+SD Card: Microcenter 32GB, class 10, UHS-1, 80MB/s, 533x, 2019??
+
+
+
+On April 3, 2025 - reviewing the project, it is a updated version of the project. project is now using .NET 4.8, and I just tested the AzureWebsite part and it is working fine. It is not the one running on Azure right now, but it is a new project that I created to test the AzureWebsite part.
+
+Next , I will test the piMotionSensorPhotoUpload project. The problem is that I can't risk to break the app currently running on the Raspberry Pi. I will need to create a new project and test it on the new project, or use a different Raspberry Pi.
+
+
+

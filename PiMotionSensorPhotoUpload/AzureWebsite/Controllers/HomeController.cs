@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 
-using Microsoft.WindowsAzure.Storage;
-using Microsoft.WindowsAzure.Storage.Blob;
+// using Microsoft.WindowsAzure.Storage;
+// using Microsoft.WindowsAzure.Storage.Blob;
+using Azure.Storage;
+using Azure.Storage.Blobs;
 using System.Web.Configuration;
 using System.Globalization;
+using Azure.Storage.Blobs.Models;
 
 namespace AzureWebsite.Controllers
 {
@@ -15,13 +18,16 @@ namespace AzureWebsite.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            //check for pictures - then add them to webpage
+            //check for pictures - then add them to web page
             string connectionString = WebConfigurationManager.AppSettings["StorageConnectionString"];
-            CloudStorageAccount storageAccount = CloudStorageAccount.Parse(connectionString);
+            BlobServiceClient blobServiceClient = new BlobServiceClient(connectionString);
 
-            CloudBlobClient blobClient = storageAccount.CreateCloudBlobClient();
+            BlobContainerClient blobContainerClient = blobServiceClient.GetBlobContainerClient(WebConfigurationManager.AppSettings["AzureStorageAccountContainer"]);
+            //CloudStorageAccount storageAccount = CloudStorageAccount.Parse(connectionString);
 
-            CloudBlobContainer container = blobClient.GetContainerReference(WebConfigurationManager.AppSettings["AzureStorageAccountContainer"]);
+            //CloudBlobClient blobClient = storageAccount.CreateCloudBlobClient();
+
+            //CloudBlobContainer container = blobClient.GetContainerReference(WebConfigurationManager.AppSettings["AzureStorageAccountContainer"]);
 
             //a list of all the pictures in container 
             //we'll use this to find the latest 6 pictures
@@ -29,14 +35,23 @@ namespace AzureWebsite.Controllers
 
             DateTimeOffset localTime;
             // Loop over container's items
-            foreach (IListBlobItem item in container.ListBlobs(null, false))
+            /*            foreach (IListBlobItem item in container.ListBlobs(null, false))
+                        {
+                            if (item.GetType() == typeof(CloudBlockBlob))
+                            {
+                                CloudBlockBlob blob = (CloudBlockBlob)item;
+                                listBlobProperties.Add(new blobProperties(blob.Properties.LastModified, blob.Uri));
+                            }
+                        }*/
+
+            var blobs = blobContainerClient.GetBlobs();
+            foreach (BlobItem item in blobs)
             {
-                if (item.GetType() == typeof(CloudBlockBlob))
-                {
-                    CloudBlockBlob blob = (CloudBlockBlob)item;
-                    listBlobProperties.Add(new blobProperties(blob.Properties.LastModified, blob.Uri));
-                }
+                Console.WriteLine(item.Name);
             }
+
+
+            Console.WriteLine("stop here");
 
             var last6 = (from x in listBlobProperties
                          orderby x.dateModified descending
