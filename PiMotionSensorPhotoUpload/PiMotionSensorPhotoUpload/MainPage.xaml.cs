@@ -107,14 +107,14 @@ namespace PiMotionSensorPhotoUpload
                         if (picture != null)
                             await UploadPictureToAzure(picture);
                     }
-                });
+                }).AsTask(); // Convert IAsyncAction to Task
             }
             catch (Exception ex)
             {
                 await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
                 {
                     PIRStatus.Text = $"PIR Error: {ex.Message}";
-                });
+                }).AsTask(); // Convert IAsyncAction to Task
             }
             finally
             {
@@ -136,10 +136,10 @@ namespace PiMotionSensorPhotoUpload
 
         #endregion
 
-        #region Webcam code
+        #region Web cam code
 
         /// <summary>
-        /// Initializes the USB Webcam
+        /// Initializes the USB Web cam
         /// </summary>
         private async void InitializeWebcam(object sender = null, RoutedEventArgs e = null)
         {
@@ -157,7 +157,7 @@ namespace PiMotionSensorPhotoUpload
         }
 
         /// <summary>
-        /// Takes a picture from the webcam
+        /// Takes a picture from the web cam
         /// </summary>
         public async Task<StorageFile> TakePicture()
         {
