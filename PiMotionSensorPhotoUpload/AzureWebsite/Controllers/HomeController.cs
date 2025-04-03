@@ -91,7 +91,7 @@ namespace AzureWebsite.Controllers
 
             string value = val;
 
-            //check for pictures - then add them to webpage
+            //check for pictures - then add them to web page
             string connectionString = WebConfigurationManager.AppSettings["StorageConnectionString"];
             CloudStorageAccount storageAccount = CloudStorageAccount.Parse(connectionString);
 

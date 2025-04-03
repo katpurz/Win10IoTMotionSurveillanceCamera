@@ -1,4 +1,6 @@
 On April 3, 2025 - While checking the project, I got suggestion to improve the code, this is the original MainPage.xaml.cs before the update:
+NEXT: Once the changes are tested and ok, remove this code below!
+> Test the updates!
 
 using System;
 using Windows.Devices.Gpio;
