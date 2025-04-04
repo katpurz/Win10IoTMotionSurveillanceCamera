@@ -23,15 +23,21 @@ namespace PiMotionSensorPhotoUpload
     {
         // Azure Account Values
         // TODO: Substitute your actual values below and use secure methods for production
-        private readonly string Azure_StorageAccountName = Environment.GetEnvironmentVariable("AZURE_STORAGE_ACCOUNT_NAME");
-        private readonly string Azure_ContainerName = Environment.GetEnvironmentVariable("AZURE_CONTAINER_NAME");
-        private readonly string Azure_AccessKey = Environment.GetEnvironmentVariable("AZURE_ACCESS_KEY");
+        //private readonly string Azure_StorageAccountName = Environment.GetEnvironmentVariable("AZURE_STORAGE_ACCOUNT_NAME");
+        private readonly string Azure_StorageAccountName = "iitsstorage2";
+        //private readonly string Azure_ContainerName = Environment.GetEnvironmentVariable("AZURE_CONTAINER_NAME");
+        private readonly string Azure_ContainerName = "pimotionpics";
+        //private readonly string Azure_AccessKey = Environment.GetEnvironmentVariable("AZURE_ACCESS_KEY");
+        private readonly string Azure_AccessKey = "6vh19uDYU117B7DNaYJMVxlcrMnNWEhpfgf6x5t4wcnlzURxzdZanO8i4jwd0gsLFvQJkvT5bpQEcTiPzYLglA==";
 
         // Status LED variables
         private const int LED_PIN = 5;
         private GpioPin PinLED;
 
         // PIR Motion Detector variables
+
+        // TODO: OM changed code to use a  rapberry pi, will use same pin number as the securinty system app!
+        // private const int PIR_PIN = 16; This is the orignal code
         private const int PIR_PIN = 4;
         private GpioPin PinPIR;
 
@@ -54,6 +60,8 @@ namespace PiMotionSensorPhotoUpload
 
         /// <summary>
         /// Initialize the GPIO ports on the Raspberry Pi
+        /// OM_MOD: On the Raspberry Pi 2B the pin # is 4. GPIO PIN 16 = PIR Signal 
+        /// GPIO PIN  5 = LED Status
         /// </summary>
         private void InitializeGPIO()
         {
@@ -101,6 +109,7 @@ namespace PiMotionSensorPhotoUpload
                 {
                     PIRStatus.Text = $"New PIR pin value: {args.Edge}";
 
+                    // TODO: OM- Trying to mod the code so as to only take a picture either on the rising edge or the falling edge but not both!
                     if (args.Edge == GpioPinEdge.RisingEdge)
                     {
                         StorageFile picture = await TakePicture();
