@@ -36,8 +36,8 @@ namespace PiMotionSensorPhotoUpload
 
         // PIR Motion Detector variables
 
-        // TODO: OM changed code to use a  rapberry pi, will use same pin number as the securinty system app!
-        // private const int PIR_PIN = 16; This is the orignal code
+        // TODO: OM changed code to use a  raspberry pi, will use same pin number as the security system app!
+        // private const int PIR_PIN = 16; This is the original code
         private const int PIR_PIN = 4;
         private GpioPin PinPIR;
 

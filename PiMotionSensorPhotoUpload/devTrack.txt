@@ -1,5 +1,8 @@
-On April 3, 2025 - While checking the project, I got suggestion to improve the code, this is the original MainPage.xaml.cs before the update:
+On May 30, 2025 While reviewing the project, I need to make sure that the PiMotionSensorPhotoUpload is tested and then I will make sure that this project is not changed going forward! So I will create a new branch, this branch will be left alone.
+
+On April 3, 2025 - While checking the project, I got a suggestion to improve the code, this is the original MainPage.xaml.cs before the update:
 NEXT: Once the changes are tested and ok, remove this code below!
+
 On April 4, 2025 - I will stop working on this project for now, I will come back to it later. I will create a new project and test the AzureWebsite part of the code. I will also test the piMotionSensorPhotoUpload project, but I will need to create a new project and test it on the new project, or use a different Raspberry Pi.
 
 > Test the updates!

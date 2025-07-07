@@ -1,0 +1,101 @@
+# Ignore Visual Studio temporary files, build results, and
+# user-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+*.log
+
+# Visual Studio 2017/2019/2022 cache/options directory
+.vs/
+
+# Windows image file caches
+Thumbs.db
+*.DS_Store
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Auto-generated files (e.g., by NuGet)
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+*.snupkg
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Azure Web App publish settings
+PublishProfiles/
+*.Publish.xml
+
+# Windows IoT Core build and deployment
+AppPackages/
+*.appx
+*.appxbundle
+*.appxupload
+*.eappx
+*.eappxbundle
+*.eappxupload
+
+# UWP specific
+Package.appxmanifest
+*.appxrecipe
+
+# Rider
+.idea/
+*.sln.iml
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# NCrunch
+.ncrunch*
+*crunch*.local.xml
+
+# SonarQube
+.sonar/
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# Local history for Visual Studio
+.localhistory/
+
+# Node.js Tools for Visual Studio
+node_modules/
+
+# Windows crash dumps
+*.mdmp
+
+# Python cache
+__pycache__/
+*.pyc
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+
+# Others
+*.swp
+*.bak
+*.tmp
+*.orig
+
+# Exclude secrets
+secrets.json
