@@ -1,0 +1,123 @@
+@using AzureWebsite.Net9.Controllers
+@model IEnumerable<BlobViewModel>
+@{
+    ViewData["Title"] = "Home";
+    var all = (bool?)ViewBag.All ?? false;
+}   
+
+<div class="d-flex align-items-center justify-content-between my-3">
+    <h2 class="mb-0">Pictures</h2>
+    <div class="btn-group">
+        <a class="btn btn-outline-secondary" asp-action="Index">Refresh</a>
+        <a class="btn btn-outline-primary" asp-action="Index" asp-route-all="true">List All</a>
+    </div>
+</div>
+
+@if (TempData["Message"] is string msg && !string.IsNullOrEmpty(msg))
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @msg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="mb-3">
+    <div class="btn-toolbar gap-2" role="toolbar">
+        <button type="button" id="selectAll" class="btn btn-sm btn-outline-secondary">Select All</button>
+        <button type="button" id="clearSelection" class="btn btn-sm btn-outline-secondary">Clear</button>
+
+        <form id="formDeleteSelected" asp-action="DeleteSelected" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete selected pictures?');">
+                Delete Selected
+            </button>
+        </form>
+
+        <form id="formDeleteAll" asp-action="DeleteAll" method="post" class="d-inline ms-2">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete ALL pictures? This cannot be undone.');">
+                Delete All
+            </button>
+        </form>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <p>No images found.</p>
+}
+else
+{
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+        @foreach (var item in Model)
+        {
+            var checkboxId = $"chk-{item.Name.Replace('.', '-').Replace('/', '-')}";
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <a href="@item.Url" target="_blank" rel="noopener">
+                        <img class="card-img-top" src="@item.Url" alt="@item.Name" style="height: 160px; object-fit: cover;">
+                    </a>
+                    <div class="card-body p-2">
+                        <div class="form-check">
+                            <input class="form-check-input blob-check" type="checkbox" value="@item.Name" id="@checkboxId">
+                            <label class="form-check-label text-break small" for="@checkboxId">
+                                @item.Name
+                            </label>
+                        </div>
+                        <div class="small text-muted">
+                            @(item.LastModified?.ToLocalTime().ToString() ?? "")
+                            @if (item.SizeBytes > 0) { <span> • @(Math.Round(item.SizeBytes / 1024d, 1)) KB</span> }
+                        </div>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between align-items-center p-2">
+                        <a class="btn btn-sm btn-outline-primary" href="@item.Url" target="_blank" rel="noopener">Open</a>
+
+                        <form asp-action="Delete" method="post" class="m-0 p-0">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="name" value="@item.Name" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete @item.Name ?');">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            const selectAllBtn = document.getElementById('selectAll');
+            const clearBtn = document.getElementById('clearSelection');
+            const form = document.getElementById('formDeleteSelected');
+
+            function setAll(val) {
+                document.querySelectorAll('.blob-check').forEach(c => c.checked = val);
+                updateSelected();
+            }
+
+            function updateSelected() {
+                // Remove previous hidden inputs
+                Array.from(form.querySelectorAll('input[type="hidden"][name="names"]')).forEach(n => n.remove());
+                // Add each selected as separate input so it binds to List<string> names
+                const names = Array.from(document.querySelectorAll('.blob-check:checked')).map(c => c.value);
+                names.forEach(n => {
+                    const hid = document.createElement('input');
+                    hid.type = 'hidden';
+                    hid.name = 'names';
+                    hid.value = n;
+                    form.appendChild(hid);
+                });
+            }
+
+            document.addEventListener('change', function (e) {
+                if (e.target && e.target.classList.contains('blob-check')) {
+                    updateSelected();
+                }
+            });
+
+            selectAllBtn?.addEventListener('click', function () { setAll(true); });
+            clearBtn?.addEventListener('click', function () { setAll(false); });
+        })();
+    </script>
+}
